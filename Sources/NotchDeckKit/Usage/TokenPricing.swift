@@ -59,7 +59,7 @@ struct TokenUsage {
 }
 
 /// 按官方公开的 API 价格估算费用。订阅用户实际不按 token 付费，这里只是换算成等价的 API 价格。
-/// 价格来自各家官方价格页（2026 年 11 月）：platform.claude.com/docs/en/about-claude/pricing、developers.openai.com/api/docs/pricing、
+/// 价格来自各家官方价格页（2026 年 12 月）：platform.claude.com/docs/en/about-claude/pricing、developers.openai.com/api/docs/pricing、
 /// aistudio.google.com/docs/pricing、docs.z.ai/guides/overview/pricing、platform.kimi.ai/docs/pricing/chat、
 /// api-docs.deepseek.com/quick_start/pricing、platform.minimax.io/docs/guides/pricing、alibabacloud.com/help/en/model-studio/model-pricing、docs.x.ai/docs/pricing。
 /// 已下架、官方页面上查不到价格的模型不列，费用显示为 —。
@@ -112,7 +112,7 @@ enum TokenPricing {
             "claude-mythos-5": claude(10, read: 1, output: 50),
             "claude-opus-5-5": claude(4, read: 0.2, output: 20, fast: 2),
             "claude-opus-5": claude(5, read: 0.5, output: 25, fast: 2),
-            "claude-opus-4-8": claude(5, read: 0.5, output: 25, fast: 2),
+            "claude-opus-4-8": claude(5, read: 0.5, output: 25),
             "claude-opus-4-7": opus4,
             "claude-opus-4-6": opus4,
             "claude-opus-4-5": opus4,
@@ -126,10 +126,12 @@ enum TokenPricing {
             "claude-haiku-5-5": ModelPrice(rates: .claude(0.1, read: 0.01, output: 0.5),
                                            longContext: (100_000, .claude(0.5, read: 0.05, output: 2.5))),
             "claude-haiku-4-5": claude(1, read: 0.1, output: 5),
-            "gpt-5.6-sol": openAI(4, read: 0.4, output: 20, write: 5, writeLong: 10, long: (8, 0.8, 30, 10, 20)),
+            "gpt-5.6-sol": openAI(5, read: 0.5, output: 30, write: 6.25, writeLong: 12.5, long: (10, 1, 45, 12.5, 25)),
             "gpt-5.6-terra": openAI(2, read: 0.2, output: 12, write: 2.5, writeLong: 5, long: (4, 0.4, 18, 5, 10)),
             "gpt-5.6-luna": openAI(0.2, read: 0.02, output: 1.2, write: 0.25, writeLong: 0.5, long: (0.4, 0.04, 1.8, 0.5, 1)),
             "gpt-6-astra": openAI(10, read: 1, output: 50, write: 12.5, writeLong: 25, long: (20, 2, 75, 25, 50)),
+            "gpt-6.2-sol": openAI(2, read: 0.1, output: 10, write: 2.5, writeLong: 5, long: (4, 0.2, 15, 5, 10)),
+            "gpt-6.2-astra": openAI(8, read: 0.4, output: 40, write: 10, writeLong: 20, long: (16, 0.8, 60, 20, 40)),
             "gpt-6.1-sol": openAI(2, read: 0.1, output: 10, write: 2.5, writeLong: 5, long: (4, 0.2, 15, 5, 10)),
             "gpt-6.1-terra": openAI(1, read: 0.05, output: 5, write: 1.25, writeLong: 2.5, long: (2, 0.1, 7.5, 2.5, 5)),
             "gpt-6-sol": openAI(2, read: 0.2, output: 10, write: 2.5, writeLong: 5, long: (4, 0.4, 15, 5, 10)),
@@ -143,6 +145,16 @@ enum TokenPricing {
             // 单独列出，否则会按前缀匹配到 gpt-5.4 的价格。
             "gpt-5.4-mini": ModelPrice(rates: .openAI(0.75, read: 0.075, output: 4.5), fastMultiplier: 2),
             "gpt-5.3-codex": ModelPrice(rates: .openAI(1.75, read: 0.175, output: 14), fastMultiplier: 2),
+            // 较早的 GPT，Codex 里还可能选到。pro 没有缓存折扣。
+            "gpt-5.4-pro": ModelPrice(rates: .openAI(30, read: 30, output: 180), longContext: (272_000, .openAI(60, read: 60, output: 270))),
+            "gpt-5.4-nano": ModelPrice(rates: .openAI(0.2, read: 0.02, output: 1.25)),
+            "gpt-5.2": ModelPrice(rates: .openAI(1.75, read: 0.175, output: 14)),
+            "gpt-5.2-pro": ModelPrice(rates: .openAI(21, read: 21, output: 168)),
+            "gpt-5.1": ModelPrice(rates: .openAI(1.25, read: 0.125, output: 10)),
+            "gpt-5": ModelPrice(rates: .openAI(1.25, read: 0.125, output: 10)),
+            "gpt-5-mini": ModelPrice(rates: .openAI(0.25, read: 0.025, output: 2)),
+            "gpt-5-nano": ModelPrice(rates: .openAI(0.05, read: 0.005, output: 0.4)),
+            "gpt-5-pro": ModelPrice(rates: .openAI(15, read: 15, output: 120)),
             // Google Gemini，思考 token 按输出计。
             "gemini-4-neon": api(3, read: 0.15, output: 15),
             "gemini-4-hydrogen": api(1.5, read: 0.075, output: 7.5),

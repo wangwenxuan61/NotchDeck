@@ -365,7 +365,7 @@ section("Token 用量解析") {
         UsageParsing.consume(Data(line.utf8), into: &tiered, seen: &codexSeen)
     }
     check("Codex 的 priority 按快速价格计，切回 default 恢复原价，并跟随模型切换",
-          near(tiered.days[day]?["gpt-5.6-terra"]?.cost, 0.4) && near(tiered.days[day]?["gpt-5.6-sol"]?.cost, 0.4))
+          near(tiered.days[day]?["gpt-5.6-terra"]?.cost, 0.4) && near(tiered.days[day]?["gpt-5.6-sol"]?.cost, 0.5))
     check("gpt-5.4 和 gpt-5.4-mini 分开计价，gpt-5.5 快速模式 2.5 倍",
           TokenPricing.price(for: "gpt-5.4")?.rates.input == 2.5 && TokenPricing.price(for: "gpt-5.4-mini")?.rates.input == 0.75
           && near(TokenPricing.cost(of: TokenUsage(output: 1_000_000, fast: true), model: "gpt-5.5"), 75))
@@ -413,7 +413,7 @@ section("Token 用量解析") {
           && TokenPricing.price(for: "gpt-5.5-pro")?.rates.input == 30 && TokenPricing.price(for: "claude-opus-50") == nil && TokenPricing.price(for: "<synthetic>") == nil)
     check("Haiku 5.5 超过 10 万 token 按长上下文价格", near(TokenPricing.cost(of: TokenUsage(input: 100_000), model: "claude-haiku-5-5"), 0.01)
           && near(TokenPricing.cost(of: TokenUsage(input: 100_001), model: "claude-haiku-5-5"), 0.050_000_5))
-    check("OpenAI 输入扣掉缓存，超过 27.2 万按长上下文价格", near(TokenPricing.cost(of: CodexTotals(input: 300_000, cached: 100_000).usage, model: "gpt-5.6-sol"), 1.68))
+    check("OpenAI 输入扣掉缓存，超过 27.2 万按长上下文价格", near(TokenPricing.cost(of: CodexTotals(input: 300_000, cached: 100_000).usage, model: "gpt-5.6-sol"), 2.1))
     check("没有价格的模型费用为 0", codex.days[day]?["gpt-a"]?.cost == 0 && TokenPricing.cost(of: TokenUsage(input: 1), model: "gpt-a") == nil)
     check("美元格式", formatDollars(0) == "$0.00" && formatDollars(0.001) == "<$0.01" && formatDollars(1234.5) == "$1,234.50")
     check("补全后只读新增部分", tokens(partial.days[day]?["m"]) == [7, 0, 0, 3] && partial.days[day]?["claude-opus-5-5"]?.total == 135)
@@ -544,6 +544,9 @@ section("其他工具的用量") {
           TokenPricing.price(for: "GLM-5.2")?.rates.input == 1.4 && TokenPricing.price(for: "openrouter/z-ai/glm-4.6")?.rates.input == 0.6
           && TokenPricing.price(for: "claude-sonnet-4.5")?.rates.input == 3 && TokenPricing.price(for: "MiniMax-M3")?.rates.input == 0.3
           && TokenPricing.price(for: "gemini-3.8-flash-medium")?.rates.input == 0.75)
+    check("GPT 新旧型号都有价格，最长前缀优先", TokenPricing.price(for: "gpt-6.2-sol")?.rates.output == 10 && TokenPricing.price(for: "gpt-6.2-astra-law")?.rates.input == 8
+          && TokenPricing.price(for: "gpt-5.1-codex")?.rates.input == 1.25 && TokenPricing.price(for: "gpt-5-mini")?.rates.input == 0.25
+          && TokenPricing.price(for: "gpt-5.4-nano")?.rates.input == 0.2)
     check("到日子改价的模型按用量那天的价格", TokenPricing.price(for: "gemini-4-carbon", day: "2026-11-30")?.rates.input == 2
           && TokenPricing.price(for: "gemini-4-carbon", day: "2026-12-01")?.rates.input == 4)
     check("通义千问按单次输入长度分档", near(TokenPricing.cost(of: TokenUsage(input: 32_000), model: "qwen3-coder-flash"), 0.0096)
