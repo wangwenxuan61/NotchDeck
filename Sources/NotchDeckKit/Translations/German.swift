@@ -307,8 +307,6 @@ let germanStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "Erinnerungszeit festlegen",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "Hat ein To-do eine Erinnerungszeit (Weckersymbol daneben anklicken), erscheint vorher eine Erinnerung unter der Notch",
-    "更多 AI 工具的用量": "Nutzung weiterer KI-Tools",
-    "Token 用量除了 Claude Code 和 Codex，还会统计 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。": "Die Token-Nutzung umfasst jetzt neben Claude Code und Codex auch Gemini CLI, Qwen Code, Kimi, OpenCode, Copilot CLI und mehr.",
-    "更多模型的费用": "Kosten für mehr Modelle",
-    "补上 GLM、Kimi、DeepSeek、通义千问、Gemini 等模型的官方价格，在 Claude Code 里换用它们也能估算费用。": "Offizielle Preise für GLM, Kimi, DeepSeek, Qwen, Gemini und mehr, damit Kosten auch beim Modellwechsel in Claude Code erscheinen.",
+    "新 GPT 模型的费用": "Kosten für neue GPT-Modelle",
+    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "Offizielle Preise für gpt-6.2-sol, gpt-6.2-astra und ältere GPT-Modelle in Codex ergänzt; gpt-5.6-sol nutzt seinen neuen offiziellen Preis.",
 ]

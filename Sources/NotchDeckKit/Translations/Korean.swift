@@ -307,8 +307,6 @@ let koreanStrings: [String: String] = [
     "确定": "확인",
     "设置提醒时间": "알림 시간 설정",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "할 일에 알림 시간을 설정하면(옆의 알람 아이콘 클릭) 그 전에 노치 아래에 알림이 나타납니다",
-    "更多 AI 工具的用量": "더 많은 AI 도구의 사용량",
-    "Token 用量除了 Claude Code 和 Codex，还会统计 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。": "Claude Code와 Codex 외에 Gemini CLI, Qwen Code, Kimi, OpenCode, Copilot CLI 등의 사용량도 집계합니다.",
-    "更多模型的费用": "더 많은 모델의 비용",
-    "补上 GLM、Kimi、DeepSeek、通义千问、Gemini 等模型的官方价格，在 Claude Code 里换用它们也能估算费用。": "GLM, Kimi, DeepSeek, Qwen, Gemini 등의 공식 가격을 추가해 Claude Code에서 모델을 바꿔도 비용을 추정합니다.",
+    "新 GPT 模型的费用": "새 GPT 모델의 비용",
+    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "gpt-6.2-sol, gpt-6.2-astra와 이전 GPT의 공식 가격을 추가해 Codex에서 써도 비용을 추정합니다. gpt-5.6-sol은 새 공식 가격으로 계산합니다.",
 ]

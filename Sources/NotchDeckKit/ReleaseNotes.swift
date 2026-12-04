@@ -17,13 +17,10 @@ struct ReleaseNotes {
     /// 文字在用到时才取，这样换语言后显示的也是新语言。
     static var all: [ReleaseNotes] {
         [
-            ReleaseNotes(version: "0.1.24", items: [
-                Item(symbol: "chart.bar.xaxis", color: Theme.purple,
-                     title: L("更多 AI 工具的用量"),
-                     detail: L("Token 用量除了 Claude Code 和 Codex，还会统计 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。")),
+            ReleaseNotes(version: "0.1.25", items: [
                 Item(symbol: "dollarsign.circle.fill", color: Theme.teal,
-                     title: L("更多模型的费用"),
-                     detail: L("补上 GLM、Kimi、DeepSeek、通义千问、Gemini 等模型的官方价格，在 Claude Code 里换用它们也能估算费用。")),
+                     title: L("新 GPT 模型的费用"),
+                     detail: L("补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。")),
             ]),
         ]
     }

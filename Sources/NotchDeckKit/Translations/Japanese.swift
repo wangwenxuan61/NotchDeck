@@ -307,8 +307,6 @@ let japaneseStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "通知時刻を設定",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "To-Do に通知時刻を設定すると（横のアラームアイコンをクリック）、その前にノッチの下に通知が出ます",
-    "更多 AI 工具的用量": "ほかの AI ツールの使用量",
-    "Token 用量除了 Claude Code 和 Codex，还会统计 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。": "Claude Code と Codex に加えて、Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI などの使用量も集計します。",
-    "更多模型的费用": "より多くのモデルの料金",
-    "补上 GLM、Kimi、DeepSeek、通义千问、Gemini 等模型的官方价格，在 Claude Code 里换用它们也能估算费用。": "GLM、Kimi、DeepSeek、Qwen、Gemini などの公式価格を追加し、Claude Code でモデルを切り替えても料金を見積もれます。",
+    "新 GPT 模型的费用": "新しい GPT モデルの料金",
+    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "gpt-6.2-sol、gpt-6.2-astra と以前の GPT の公式価格を追加し、Codex で使っても料金を見積もれます。gpt-5.6-sol は新しい公式価格で計算します。",
 ]

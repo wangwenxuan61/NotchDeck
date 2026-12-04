@@ -307,8 +307,6 @@ let traditionalChineseStrings: [String: String] = [
     "确定": "確定",
     "设置提醒时间": "設定提醒時間",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "為待辦設了提醒時間（點待辦旁的鬧鐘圖示）時，到點前在瀏海下彈出提醒",
-    "更多 AI 工具的用量": "更多 AI 工具的用量",
-    "Token 用量除了 Claude Code 和 Codex，还会统计 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。": "Token 用量除了 Claude Code 和 Codex，還會統計 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。",
-    "更多模型的费用": "更多模型的費用",
-    "补上 GLM、Kimi、DeepSeek、通义千问、Gemini 等模型的官方价格，在 Claude Code 里换用它们也能估算费用。": "補上 GLM、Kimi、DeepSeek、通義千問、Gemini 等模型的官方價格，在 Claude Code 裡換用它們也能估算費用。",
+    "新 GPT 模型的费用": "新 GPT 模型的費用",
+    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "補上 gpt-6.2-sol、gpt-6.2-astra 和較早 GPT 的官方價格，Codex 裡用它們也能估算費用；gpt-5.6-sol 改按官方新價格計算。",
 ]

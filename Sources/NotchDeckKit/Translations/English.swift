@@ -307,8 +307,6 @@ let englishStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "Set Reminder Time",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "When a to-do has a reminder time (click the alarm icon next to it), a reminder drops down below the notch before it",
-    "更多 AI 工具的用量": "Usage from more AI tools",
-    "Token 用量除了 Claude Code 和 Codex，还会统计 Gemini CLI、Qwen Code、Kimi、OpenCode、Copilot CLI 等工具。": "Token usage now covers Gemini CLI, Qwen Code, Kimi, OpenCode, Copilot CLI and more, not just Claude Code and Codex.",
-    "更多模型的费用": "Costs for more models",
-    "补上 GLM、Kimi、DeepSeek、通义千问、Gemini 等模型的官方价格，在 Claude Code 里换用它们也能估算费用。": "Official prices for GLM, Kimi, DeepSeek, Qwen, Gemini and more, so costs show up even when you switch models in Claude Code.",
+    "新 GPT 模型的费用": "Costs for new GPT models",
+    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "Added official prices for gpt-6.2-sol, gpt-6.2-astra and older GPT models used in Codex; gpt-5.6-sol now uses its new official price.",
 ]
