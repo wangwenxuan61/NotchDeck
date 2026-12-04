@@ -17,10 +17,10 @@ struct ReleaseNotes {
     /// 文字在用到时才取，这样换语言后显示的也是新语言。
     static var all: [ReleaseNotes] {
         [
-            ReleaseNotes(version: "0.1.25", items: [
-                Item(symbol: "dollarsign.circle.fill", color: Theme.teal,
-                     title: L("新 GPT 模型的费用"),
-                     detail: L("补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。")),
+            ReleaseNotes(version: "0.1.26", items: [
+                Item(symbol: "computermouse.fill", color: Theme.blue,
+                     title: L("鼠标滚轮反向"),
+                     detail: L("首页底部新增“滚轮反向”按钮：普通滚轮鼠标改回传统方向，触控板照旧自然滚动。首次使用需在“辅助功能”里允许。")),
             ]),
         ]
     }

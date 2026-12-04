@@ -93,6 +93,7 @@ struct DockRow: View {
                 LookBusyButton()
                 KeepAwakeButton()
                 TranslateButton()
+                ScrollReverseButton()
             }
             divider
             // 左边按钮多了以后放不下那么多 App，按剩下的宽度决定显示几个，其余的在“…”里。

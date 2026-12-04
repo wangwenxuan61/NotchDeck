@@ -237,6 +237,10 @@ let frenchStrings: [String: String] = [
     "锁屏": "Verrouiller",
     "点击授权": "Cliquer pour autoriser",
     "去系统设置授权": "Autoriser dans Réglages",
+    "滚轮反向": "Inverser molette",
+    "鼠标滚轮反向": "Inverser la molette",
+    "首页底部新增“滚轮反向”按钮：普通滚轮鼠标改回传统方向，触控板照旧自然滚动。首次使用需在“辅助功能”里允许。": "Nouveau bouton « Inverser molette » : la molette défile à l’ancienne, le trackpad reste naturel. Nécessite l’accès Accessibilité.",
+    "只反转普通滚轮鼠标的方向，触控板和妙控鼠标不变。需要在系统设置的“辅助功能”里允许 NotchDeck。": "Inverse uniquement les souris à molette. Les trackpads et la Magic Mouse ne changent pas. NotchDeck doit être autorisé dans Réglages Système, sous « Accessibilité ».",
     "没有已连接的蓝牙设备": "Aucun appareil Bluetooth connecté",
     "授权蓝牙后显示设备电量": "Autorisez Bluetooth pour voir les batteries",
     "%@：设备未提供电量": "%@ : niveau de batterie indisponible",
@@ -307,6 +311,4 @@ let frenchStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "Définir l’heure du rappel",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "Quand une tâche a une heure de rappel (cliquez sur l’icône réveil à côté), un rappel apparaît sous l’encoche avant l’heure",
-    "新 GPT 模型的费用": "Coûts des nouveaux modèles GPT",
-    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "Ajout des prix officiels de gpt-6.2-sol, gpt-6.2-astra et d’anciens modèles GPT utilisés dans Codex ; gpt-5.6-sol suit son nouveau prix officiel.",
 ]

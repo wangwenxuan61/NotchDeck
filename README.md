@@ -51,7 +51,7 @@ The screenshots use made-up demo data and the Chinese interface.
 
 **Menu bar**
 - The top bar shows the date and time; next to the icon you can show temperature, CPU, network speed, battery and an update arrow.
-- Right-click the icon for search, clipboard, the monitor, audio output, a quick countdown, keep awake, Look Busy, display sleep, screen lock and update checks.
+- Right-click the icon for search, clipboard, the monitor, audio output, a quick countdown, keep awake, Look Busy, display sleep, screen lock, mouse scroll reversal and update checks.
 
 **Clipboard**
 - Text, images and files, with search and pinning, kept across restarts. Items marked sensitive by password managers are skipped.
@@ -64,6 +64,7 @@ The screenshots use made-up demo data and the Chinese interface.
 - **Quick controls**: Wi-Fi, Bluetooth, dark mode, Night Shift, keep awake, mute, volume, brightness and Bluetooth device batteries.
 - **Capture text** and **color picker**: select text on screen to copy it, or pick a HEX color with the magnifier.
 - **Screenshot translation**: select part of the screen and translate its text on your Mac with the built-in system translation (macOS 14.4 or later).
+- **Reverse mouse scroll**: wheel mice scroll the classic way while the trackpad stays natural, with a one-click toggle on the home row.
 - **Timers**: countdown, stopwatch and a 25-minute focus timer.
 - **Search**: apps, files, todos, notes and clipboard history.
 - **AI token usage** (optional): token counts and estimated cost per model for Claude Code, Codex, Gemini CLI, Qwen Code, Kimi, ZCode, Antigravity, OpenCode, Copilot CLI, Goose, and the Cline, Roo Code and Kilo Code editor extensions, read from usage fields only, never your conversations.
@@ -100,6 +101,7 @@ NotchDeck only asks when you turn on a feature that needs it:
 - **Bluetooth**: the Bluetooth toggle and device batteries.
 - **Notifications**: countdown, focus and to-do alerts, asked the first time you start a timer or set a to-do reminder.
 - **Screen Recording**: capture text and screenshot translation, asked the first time you use either. The screenshot is read on your Mac and deleted right away.
+- **Accessibility**: mouse scroll reversal, asked when you turn it on. It only changes the scroll direction.
 
 From 0.1.11 on, permissions are kept across updates.
 

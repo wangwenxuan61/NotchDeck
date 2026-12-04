@@ -237,6 +237,10 @@ let spanishStrings: [String: String] = [
     "锁屏": "Bloquear",
     "点击授权": "Clic para permitir",
     "去系统设置授权": "Permitir en Ajustes",
+    "滚轮反向": "Invertir rueda",
+    "鼠标滚轮反向": "Invertir rueda del ratón",
+    "首页底部新增“滚轮反向”按钮：普通滚轮鼠标改回传统方向，触控板照旧自然滚动。首次使用需在“辅助功能”里允许。": "Nuevo botón «Invertir rueda»: la rueda del ratón vuelve al sentido clásico y el trackpad sigue natural. Requiere Accesibilidad.",
+    "只反转普通滚轮鼠标的方向，触控板和妙控鼠标不变。需要在系统设置的“辅助功能”里允许 NotchDeck。": "Invierte solo los ratones con rueda. Los trackpads y el Magic Mouse no cambian. NotchDeck debe estar permitido en Accesibilidad, en Ajustes del Sistema.",
     "没有已连接的蓝牙设备": "Sin dispositivos Bluetooth",
     "授权蓝牙后显示设备电量": "Permite Bluetooth para ver la batería",
     "%@：设备未提供电量": "%@: batería no disponible",
@@ -307,6 +311,4 @@ let spanishStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "Definir hora del aviso",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "Si una tarea tiene hora de aviso (haz clic en el icono de alarma a su lado), aparece un aviso bajo la muesca antes de esa hora",
-    "新 GPT 模型的费用": "Costes de los nuevos modelos GPT",
-    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "Se añaden los precios oficiales de gpt-6.2-sol, gpt-6.2-astra y modelos GPT anteriores usados en Codex; gpt-5.6-sol usa su nuevo precio oficial.",
 ]

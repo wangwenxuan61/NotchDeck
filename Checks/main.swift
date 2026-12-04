@@ -74,9 +74,9 @@ section("新功能") {
     check("版本不重复", Set(all.map(\.version)).count == all.count)
     check("最新的写在最前面", zip(all, all.dropFirst()).allSatisfy { $0.version.compare($1.version, options: .numeric) == .orderedDescending })
     check("每个版本一到四条", all.allSatisfy { (1...4).contains($0.items.count) })
-    check("找当前版本的", ReleaseNotes.latest(upTo: "0.1.25")?.version == "0.1.25" && ReleaseNotes.notes(for: "0.1.25") != nil)
-    check("没写新功能的版本显示之前最近的一份", ReleaseNotes.latest(upTo: "0.1.26")?.version == "0.1.25" && ReleaseNotes.notes(for: "0.1.26") == nil)
-    check("按数字比较版本", ReleaseNotes.latest(upTo: "0.1.9") == nil && ReleaseNotes.latest(upTo: "0.1.24") == nil)
+    check("找当前版本的", ReleaseNotes.latest(upTo: "0.1.26")?.version == "0.1.26" && ReleaseNotes.notes(for: "0.1.26") != nil)
+    check("没写新功能的版本显示之前最近的一份", ReleaseNotes.latest(upTo: "0.1.27")?.version == "0.1.26" && ReleaseNotes.notes(for: "0.1.27") == nil)
+    check("按数字比较版本", ReleaseNotes.latest(upTo: "0.1.9") == nil && ReleaseNotes.latest(upTo: "0.1.25") == nil)
 }
 
 section("会议链接") {
@@ -1003,6 +1003,28 @@ section("装忙场景和多屏幕") {
     check("给屏幕指定的场景照用", pinned["DELL"] == .matlab)
     let kept = LookBusyController.assign([screens[0], screens[2]], choices: { _ in LookBusyController.randomChoice }, keeping: chosen, rng: &rng)
     check("拔掉一块屏幕后其他屏幕的场景不变", kept["Built-in"] == chosen["Built-in"] && kept["DELL"] == chosen["DELL"] && kept["LG"] == nil)
+}
+
+section("鼠标滚轮反向") {
+    check("默认关闭", !ScrollReverser.shared.isEnabled)
+    func wheel(_ dy: Int32, _ dx: Int32) -> CGEvent { CGEvent(scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 2, wheel1: dy, wheel2: dx, wheel3: 0)! }
+    let fields: [CGEventField] = [.scrollWheelEventDeltaAxis1, .scrollWheelEventDeltaAxis2, .scrollWheelEventPointDeltaAxis1, .scrollWheelEventPointDeltaAxis2]
+    func values(_ event: CGEvent) -> [Double] {
+        fields.map { Double(event.getIntegerValueField($0)) } + [event.getDoubleValueField(.scrollWheelEventFixedPtDeltaAxis1), event.getDoubleValueField(.scrollWheelEventFixedPtDeltaAxis2)]
+    }
+    let event = wheel(30, -12)
+    let before = values(event)
+    check("普通滚轮算鼠标", ScrollReverser.isFromWheel(event))
+    ScrollReverser.reverse(event)
+    check("上下左右都反过来", values(event) == before.map { -$0 } && before.contains { $0 != 0 })
+    ScrollReverser.reverse(event)
+    check("再反一次恢复原样", values(event) == before)
+    let touch = wheel(5, 0)
+    touch.setIntegerValueField(.scrollWheelEventScrollPhase, value: 1)
+    check("带手势阶段的是触控板，不反向", !ScrollReverser.isFromWheel(touch))
+    let momentum = wheel(5, 0)
+    momentum.setIntegerValueField(.scrollWheelEventMomentumPhase, value: 2)
+    check("触控板的惯性滚动也不反向", !ScrollReverser.isFromWheel(momentum))
 }
 
 section("其他") {

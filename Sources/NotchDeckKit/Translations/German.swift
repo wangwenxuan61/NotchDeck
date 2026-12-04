@@ -237,6 +237,10 @@ let germanStrings: [String: String] = [
     "锁屏": "Sperren",
     "点击授权": "Zum Erlauben klicken",
     "去系统设置授权": "In Einstellungen erlauben",
+    "滚轮反向": "Scrollen umkehren",
+    "鼠标滚轮反向": "Mausrad umkehren",
+    "首页底部新增“滚轮反向”按钮：普通滚轮鼠标改回传统方向，触控板照旧自然滚动。首次使用需在“辅助功能”里允许。": "Neue Taste „Scrollen umkehren“: Mausräder scrollen wieder klassisch, Trackpads bleiben natürlich. Braucht Zugriff auf Bedienungshilfen.",
+    "只反转普通滚轮鼠标的方向，触控板和妙控鼠标不变。需要在系统设置的“辅助功能”里允许 NotchDeck。": "Kehrt nur normale Mausräder um. Trackpads und die Magic Mouse bleiben unverändert. NotchDeck muss in den Systemeinstellungen unter „Bedienungshilfen“ erlaubt sein.",
     "没有已连接的蓝牙设备": "Keine Bluetooth-Geräte verbunden",
     "授权蓝牙后显示设备电量": "Bluetooth erlauben für Akkustand",
     "%@：设备未提供电量": "%@: Akkustand nicht verfügbar",
@@ -307,6 +311,4 @@ let germanStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "Erinnerungszeit festlegen",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "Hat ein To-do eine Erinnerungszeit (Weckersymbol daneben anklicken), erscheint vorher eine Erinnerung unter der Notch",
-    "新 GPT 模型的费用": "Kosten für neue GPT-Modelle",
-    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "Offizielle Preise für gpt-6.2-sol, gpt-6.2-astra und ältere GPT-Modelle in Codex ergänzt; gpt-5.6-sol nutzt seinen neuen offiziellen Preis.",
 ]

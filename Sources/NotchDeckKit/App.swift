@@ -40,6 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         TokenUsageStore.shared.refreshIfNeeded()
         AppUsageStore.shared.start()
         TodoReminders.shared.start()
+        ScrollReverser.shared.start()
         UpdateChecker.shared.start()
         statusBar = StatusItemController(app: self)
         refreshMonitorMode()

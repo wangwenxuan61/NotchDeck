@@ -145,6 +145,7 @@ final class StatusItemController: NSObject {
             [
                 menuItem(L("息屏"), #selector(sleepDisplay)),
                 menuItem(L("锁屏"), #selector(lockScreen)),
+                menuItem(L("鼠标滚轮反向"), #selector(toggleScrollReverse), checked: ScrollReverser.shared.isEnabled),
             ],
             [
                 updateItem,
@@ -230,6 +231,7 @@ final class StatusItemController: NSObject {
     @objc private func startLookBusy() { LookBusyController.shared.show() }
     @objc private func sleepDisplay() { QuickControls.shared.sleepDisplay() }
     @objc private func lockScreen() { QuickControls.shared.lockScreen() }
+    @objc private func toggleScrollReverse() { ScrollReverser.shared.isEnabled.toggle() }
     @objc private func checkForUpdates() { UpdateChecker.shared.check(userInitiated: true) }
     @objc private func updateNow() { UpdateChecker.shared.updateNow() }
     @objc private func quit() { NSApp.terminate(nil) }

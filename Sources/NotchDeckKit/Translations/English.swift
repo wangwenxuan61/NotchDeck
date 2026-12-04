@@ -237,6 +237,10 @@ let englishStrings: [String: String] = [
     "锁屏": "Lock",
     "点击授权": "Click to Allow",
     "去系统设置授权": "Allow in Settings",
+    "滚轮反向": "Reverse Scroll",
+    "鼠标滚轮反向": "Reverse Mouse Scroll",
+    "首页底部新增“滚轮反向”按钮：普通滚轮鼠标改回传统方向，触控板照旧自然滚动。首次使用需在“辅助功能”里允许。": "New Reverse Scroll button on the home row: wheel mice scroll the classic way, trackpads stay natural. Needs Accessibility access.",
+    "只反转普通滚轮鼠标的方向，触控板和妙控鼠标不变。需要在系统设置的“辅助功能”里允许 NotchDeck。": "Reverses only regular wheel mice. Trackpads and Magic Mouse are unchanged. NotchDeck needs to be allowed under Accessibility in System Settings.",
     "没有已连接的蓝牙设备": "No Bluetooth devices connected",
     "授权蓝牙后显示设备电量": "Allow Bluetooth to see battery levels",
     "%@：设备未提供电量": "%@: battery level unavailable",
@@ -307,6 +311,4 @@ let englishStrings: [String: String] = [
     "确定": "OK",
     "设置提醒时间": "Set Reminder Time",
     "给待办设了提醒时间（点待办旁的闹钟图标）时，到点前在刘海下弹出提醒": "When a to-do has a reminder time (click the alarm icon next to it), a reminder drops down below the notch before it",
-    "新 GPT 模型的费用": "Costs for new GPT models",
-    "补上 gpt-6.2-sol、gpt-6.2-astra 和较早 GPT 的官方价格，Codex 里用它们也能估算费用；gpt-5.6-sol 改按官方新价格计算。": "Added official prices for gpt-6.2-sol, gpt-6.2-astra and older GPT models used in Codex; gpt-5.6-sol now uses its new official price.",
 ]
