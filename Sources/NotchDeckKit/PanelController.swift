@@ -48,6 +48,8 @@ final class PanelController {
     private let panel: FloatingPanel
     private var hideWork: DispatchWorkItem?
     private var appearanceSubscription: AnyCancellable?
+    /// 调试截图：面板不抢键盘，也不因用户在别处点击而收起，用户照常打字、点击不受影响。
+    var snapshotMode = false
 
     init() {
         panel = FloatingPanel(
@@ -109,11 +111,13 @@ final class PanelController {
         model.contentMounted = true
         MediaController.shared.start()
         panel.orderFrontRegardless()
-        panel.makeKey()
-        // 窗口成为 key 后系统会自动聚焦第一个输入框，这里清掉，等用户点击时再输入。搜索页例外，打开就要能打字。
-        DispatchQueue.main.async { [weak self] in
-            guard let self, self.model.page != .search else { return }
-            self.panel.makeFirstResponder(nil)
+        if !snapshotMode {
+            panel.makeKey()
+            // 窗口成为 key 后系统会自动聚焦第一个输入框，这里清掉，等用户点击时再输入。搜索页例外，打开就要能打字。
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.model.page != .search else { return }
+                self.panel.makeFirstResponder(nil)
+            }
         }
         model.expanded = true
         animateAlpha(to: 1, duration: 0.16)

@@ -150,7 +150,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func closePanel() {
-        guard controller.model.expanded else { return }
+        guard controller.model.expanded, !controller.snapshotMode else { return }
         controller.close()
         stopClickMonitor()
         refreshMonitorMode()
@@ -210,6 +210,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.controller.model.page = page }
         }
         if let path = args.first(where: { $0.hasPrefix("--snapshot=") })?.dropFirst(11) {
+            controller.snapshotMode = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
                 self.controller.snapshot(to: String(path))
                 NSApp.terminate(nil)
