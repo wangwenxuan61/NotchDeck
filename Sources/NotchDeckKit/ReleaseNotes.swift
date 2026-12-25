@@ -17,10 +17,13 @@ struct ReleaseNotes {
     /// 文字在用到时才取，这样换语言后显示的也是新语言。
     static var all: [ReleaseNotes] {
         [
-            ReleaseNotes(version: "0.1.26", items: [
-                Item(symbol: "computermouse.fill", color: Theme.blue,
-                     title: L("鼠标滚轮反向"),
-                     detail: L("首页底部新增“滚轮反向”按钮：普通滚轮鼠标改回传统方向，触控板照旧自然滚动。首次使用需在“辅助功能”里允许。")),
+            ReleaseNotes(version: "0.1.27", items: [
+                Item(symbol: "chart.bar.xaxis", color: Theme.purple,
+                     title: L("修复 Token 用量漏记"),
+                     detail: L("修复 Antigravity 等已关闭的 SQLite 数据库只读打不开导致的漏记，读取失败时也不再清空已有统计。")),
+                Item(symbol: "dollarsign.circle.fill", color: Theme.teal,
+                     title: L("Gemini Helium 费用估算"),
+                     detail: L("补上 gemini-4-helium / gemini-helium 的官方 API 参考单价，不再显示为 —。")),
             ]),
         ]
     }
