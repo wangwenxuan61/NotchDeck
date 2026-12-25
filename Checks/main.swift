@@ -462,7 +462,7 @@ section("其他工具的用量") {
     }
     func whole(_ source: UsageSource, _ url: URL) -> [String: TokenCounts] {
         var state = UsageFileState(source: source), seen = Set<String>()
-        UsageParsing.apply(UsageParsing.readWhole(url, source: source, since: .distantPast), to: &state, seen: &seen)
+        UsageParsing.apply(UsageParsing.readWhole(url, source: source, since: .distantPast) ?? [], to: &state, seen: &seen)
         return state.days[day] ?? [:]
     }
     let ms = Int(seconds * 1000)
@@ -522,6 +522,47 @@ section("其他工具的用量") {
     check("Antigravity 读出用量和模型，没有时间的按同一响应的步骤时间", tokens(agy["claude-opus-4-6-thinking"]) == [2000, 500, 0, 120]
           && tokens(agy["gemini-3.8-flash-medium"]) == [7, 0, 0, 1] && agy.count == 2)
 
+    // WAL 模式的数据库在原程序关闭并删掉 -wal/-shm 后仍能只读打开，且不建新文件、不改修改时间。
+    let closedWAL = database("closed wal#1.db", """
+        PRAGMA journal_mode=WAL;
+        CREATE TABLE gen_metadata (idx INTEGER, data BLOB, size INTEGER);
+        CREATE TABLE steps (idx INTEGER, metadata BLOB);
+        CREATE TABLE trajectory_metadata_blob (id TEXT, data BLOB);
+        INSERT INTO gen_metadata VALUES (0, X'\(hex(generation))', 1);
+        PRAGMA wal_checkpoint(TRUNCATE);
+        """)
+    try? FileManager.default.removeItem(atPath: closedWAL.path + "-wal")
+    try? FileManager.default.removeItem(atPath: closedWAL.path + "-shm")
+    let closedStampBefore = (try? closedWAL.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+    let closedAgy = whole(.antigravity, closedWAL)
+    let closedStampAfter = (try? closedWAL.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+    check("已关闭的 WAL 数据库（无 -wal/-shm）正常读出，且不改原文件",
+          tokens(closedAgy["claude-opus-4-6-thinking"]) == [2000, 500, 0, 120]
+          && !FileManager.default.fileExists(atPath: closedWAL.path + "-wal")
+          && !FileManager.default.fileExists(atPath: closedWAL.path + "-shm")
+          && closedStampBefore == closedStampAfter)
+
+    // 原程序正开着且新写入还在 -wal 里时，也能读到最新一行。
+    let liveWAL = folder.appendingPathComponent("live-wal.db")
+    var liveDB: OpaquePointer?
+    sqlite3_open(liveWAL.path, &liveDB)
+    sqlite3_exec(liveDB, """
+        PRAGMA journal_mode=WAL;
+        PRAGMA wal_autocheckpoint=0;
+        CREATE TABLE gen_metadata (idx INTEGER, data BLOB, size INTEGER);
+        CREATE TABLE steps (idx INTEGER, metadata BLOB);
+        CREATE TABLE trajectory_metadata_blob (id TEXT, data BLOB);
+        INSERT INTO gen_metadata VALUES (0, X'\(hex(generation))', 1);
+        PRAGMA wal_checkpoint(TRUNCATE);
+        INSERT INTO gen_metadata VALUES (1, X'\(hex(undated))', 1);
+        INSERT INTO steps VALUES (0, X'\(hex(step))');
+        """, nil, nil, nil)
+    let liveAgy = whole(.antigravity, liveWAL)
+    sqlite3_close(liveDB)
+    check("活跃中的 WAL 数据库能读到尚未合并进主库的 -wal 数据",
+          tokens(liveAgy["claude-opus-4-6-thinking"]) == [2000, 500, 0, 120]
+          && tokens(liveAgy["gemini-3.8-flash-medium"]) == [7, 0, 0, 1])
+
     // 编辑器插件：Roo 的 tokensIn 含缓存，旧记录没写模型时用对话里最后的 <model> 标签。
     let task = folder.appendingPathComponent("task-1")
     try? FileManager.default.createDirectory(at: task, withIntermediateDirectories: true)
@@ -549,6 +590,8 @@ section("其他工具的用量") {
           && TokenPricing.price(for: "gpt-5.4-nano")?.rates.input == 0.2)
     check("到日子改价的模型按用量那天的价格", TokenPricing.price(for: "gemini-4-carbon", day: "2026-11-30")?.rates.input == 2
           && TokenPricing.price(for: "gemini-4-carbon", day: "2026-12-01")?.rates.input == 4)
+    check("Gemini Helium 按官方价格计费", TokenPricing.price(for: "gemini-4-helium")?.rates.input == 1.5
+          && TokenPricing.price(for: "gemini-helium")?.rates.output == 7.5)
     check("通义千问按单次输入长度分档", near(TokenPricing.cost(of: TokenUsage(input: 32_000), model: "qwen3-coder-flash"), 0.0096)
           && near(TokenPricing.cost(of: TokenUsage(input: 40_000), model: "qwen3-coder-flash"), 0.02)
           && near(TokenPricing.cost(of: TokenUsage(input: 300_000), model: "qwen3-coder-flash"), 0.48))
@@ -609,6 +652,26 @@ section("Token 用量汇总") {
     waitForScan()
     check("文件被重写后重新统计", store.rows(for: .today).first { $0.model == "claude-opus-5-5" }?.counts.total == 101)
     check("统计结果保存在本机", FileManager.default.fileExists(atPath: Storage.folder.appendingPathComponent(TokenUsageStore.file).path))
+
+    // 整个重读的记录文件读取失败（比如被锁或正在写入）时保留旧缓存，下次恢复正常后重新统计。
+    let geminiChats = sandbox.appendingPathComponent("gemini/tmp/demo/chats")
+    try? FileManager.default.createDirectory(at: geminiChats, withIntermediateDirectories: true)
+    let geminiSession = geminiChats.appendingPathComponent("session.json")
+    func geminiJSON(_ output: Int) -> String {
+        #"{"messages":[{"id":"g-hold","timestamp":"\#(now)","type":"gemini","model":"gemini-4-helium","tokens":{"input":50,"output":\#(output),"cached":0,"thoughts":0,"tool":0}}]}"#
+    }
+    try? Data(geminiJSON(10).utf8).write(to: geminiSession)
+    store.roots.append((sandbox.appendingPathComponent("gemini/tmp"), .gemini, true))
+    waitForScan()
+    check("整个重读的文件初次读入成功", store.rows(for: .today).first { $0.model == "gemini-4-helium" }?.counts.total == 60)
+
+    try? Data("{truncated".utf8).write(to: geminiSession)
+    waitForScan()
+    check("整个重读的文件读取失败时保留上次的用量，不清空缓存", store.rows(for: .today).first { $0.model == "gemini-4-helium" }?.counts.total == 60)
+
+    try? Data(geminiJSON(25).utf8).write(to: geminiSession)
+    waitForScan()
+    check("文件恢复可读后自动重试并更新用量", store.rows(for: .today).first { $0.model == "gemini-4-helium" }?.counts.total == 75)
 
     store.isEnabled = false
     pump(0.3)

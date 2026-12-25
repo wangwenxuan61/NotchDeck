@@ -7,8 +7,8 @@ final class TokenUsageStore: ObservableObject {
     static let retentionDays = 30
     private static let enabledKey = "tokenUsageEnabled"
     /// 保存格式或价格表变了就把版本号加一，旧的统计会删掉重新读取。
-    static let file = "token-usage-v6.json"
-    private static let legacyFiles = ["token-usage.json", "token-usage-v2.json", "token-usage-v3.json", "token-usage-v4.json", "token-usage-v5.json"]
+    static let file = "token-usage-v7.json"
+    private static let legacyFiles = ["token-usage.json", "token-usage-v2.json", "token-usage-v3.json", "token-usage-v4.json", "token-usage-v5.json", "token-usage-v6.json"]
 
     enum Range: CaseIterable {
         case today, week, month
@@ -117,9 +117,13 @@ final class TokenUsageStore: ObservableObject {
         let url: URL
         let isOld: Bool
         let whole: Bool
+        let newSize: UInt64
+        let newStamp: Double
         var state: UsageFileState
         var needsRead: Bool
         var entries: [UsageEntry] = []
+        /// 整个重读的文件是否成功读取；失败时保留旧缓存、不推进修改时间，下次刷新继续重试。
+        var wholeOK = true
     }
 
     /// 返回统计有没有变化，没变就不必重写保存的文件。
@@ -164,17 +168,10 @@ final class TokenUsageStore: ObservableObject {
                     }
                     needsRead = size > state.offset
                 } else {
-                    // 整个重写的文件和数据库：有改动就整个重读，替换这个文件原来的统计。
+                    // 整个重写的文件和数据库：有改动就整个重读；读取成功后再替换这个文件原来的统计。
                     needsRead = size != state.offset || stamp != state.stamp
-                    if needsRead {
-                        seen.subtract(state.ids)
-                        state = UsageFileState(source: source)
-                        state.offset = size
-                        state.stamp = stamp
-                        changed = true
-                    }
                 }
-                jobs.append(Job(path: path, url: url, isOld: isOld, whole: mode == .whole, state: state, needsRead: needsRead))
+                jobs.append(Job(path: path, url: url, isOld: isOld, whole: mode == .whole, newSize: size, newStamp: stamp, state: state, needsRead: needsRead))
                 sizes.append(mode == .lines ? size - min(size, state.offset) : size)
             }
         }
@@ -195,7 +192,11 @@ final class TokenUsageStore: ObservableObject {
             DispatchQueue.concurrentPerform(iterations: order.count) { index in
                 let i = order[index]
                 if buffer[i].whole {
-                    buffer[i].entries = UsageParsing.readWhole(buffer[i].url, source: buffer[i].state.source, since: cutoffDate)
+                    if let entries = UsageParsing.readWhole(buffer[i].url, source: buffer[i].state.source, since: cutoffDate) {
+                        buffer[i].entries = entries
+                    } else {
+                        buffer[i].wholeOK = false
+                    }
                 } else {
                     try? UsageParsing.readNewLines(of: buffer[i].url, into: &buffer[i].state, entries: &buffer[i].entries,
                                                    copiedCodexTotals: copied[i] ?? [])
@@ -206,8 +207,21 @@ final class TokenUsageStore: ObservableObject {
         var kept = Set<String>()
         for var job in jobs {
             if job.needsRead {
-                UsageParsing.apply(job.entries, to: &job.state, seen: &seen)
-                changed = true
+                if job.whole {
+                    if job.wholeOK {
+                        seen.subtract(job.state.ids)
+                        job.state = UsageFileState(source: job.state.source)
+                        job.state.offset = job.newSize
+                        job.state.stamp = job.newStamp
+                        UsageParsing.apply(job.entries, to: &job.state, seen: &seen)
+                        changed = true
+                    } else if files[job.path] == nil {
+                        continue
+                    }
+                } else {
+                    UsageParsing.apply(job.entries, to: &job.state, seen: &seen)
+                    changed = true
+                }
             }
             let dayCount = job.state.days.count
             job.state.removeDays(before: cutoff)

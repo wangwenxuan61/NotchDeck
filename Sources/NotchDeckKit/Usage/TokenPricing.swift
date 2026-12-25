@@ -157,6 +157,8 @@ enum TokenPricing {
             "gpt-5-pro": ModelPrice(rates: .openAI(15, read: 15, output: 120)),
             // Google Gemini，思考 token 按输出计。
             "gemini-4-neon": api(3, read: 0.15, output: 15),
+            "gemini-4-helium": api(1.5, read: 0.075, output: 7.5),
+            "gemini-helium": api(1.5, read: 0.075, output: 7.5),
             "gemini-4-hydrogen": api(1.5, read: 0.075, output: 7.5),
             "gemini-4-carbon": api(2, read: 0.1, output: 10),
             "gemini-4-argon": api(2, read: 0.1, output: 10),
